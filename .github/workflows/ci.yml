@@ -1,0 +1,25 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 test/test_automatio.py
+      - run: pipx run ruff check --line-length 180 . && pipx run ruff format --check --line-length 180 .
+      - name: Install Ulauncher
+        run: |
+          curl -fsSL -o /tmp/ulauncher.deb https://github.com/Ulauncher/Ulauncher/releases/download/5.16.3/ulauncher_5.16.3_all.deb
+          sudo apt-get update -qq && sudo apt-get install -y -qq /tmp/ulauncher.deb xvfb openbox dunst xdotool xclip imagemagick x11-xserver-utils dbus-x11 > /dev/null
+      - name: Work through the extension in the real Ulauncher
+        run: xvfb-run -s '-screen 0 1100x700x24' dbus-run-session -- e2e/run.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: pictures, path: pictures/ }

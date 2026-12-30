@@ -1,0 +1,18 @@
+{
+  "required_api_version": "^2.0.0",
+  "name": "Automatio",
+  "description": "Give an AI agent a task, read its result, search the web and copy a page as Markdown",
+  "developer_name": "Automatio",
+  "icon": "images/icon.png",
+  "options": { "query_debounce": 0.3 },
+  "preferences": [
+    { "id": "keyword", "type": "keyword", "name": "Keyword", "default_value": "aut" },
+    {
+      "id": "api_key",
+      "type": "input",
+      "name": "API key",
+      "description": "Make one at automatio.ai/integrations?tab=api-keys with Agent runs and Data tools ticked",
+      "default_value": ""
+    }
+  ]
+}
